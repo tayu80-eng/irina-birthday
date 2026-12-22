@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102c2c">
+<meta name="description" content="Ёлка семейного счастья — новогодняя сказка от Серёжи и Анастасии">
+<title>Наши дорогие, с Новым 2027 годом!</title>
+<style>
+:root{color-scheme:dark;--dark:#071d23;--emerald:#123b36;--gold:#ffdf91;--cream:#fff6dd}
+*{box-sizing:border-box}html{font-size:17px;min-height:100%}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 1%,#3b5f50,#132f31 43%,#071b21 84%);font-family:Georgia,"Times New Roman",serif;color:var(--cream);line-height:1.55;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #fff3b1;outline-offset:3px}h1,h2,p{margin:0}
+.app{width:min(100%,520px);margin:0 auto;padding:12px 12px max(16px,env(safe-area-inset-bottom))}
+.soundbar{display:flex;justify-content:flex-end;margin-bottom:8px}.sound{border:1px solid #c8a05a;border-radius:22px;background:#153b35;box-shadow:0 3px 12px #0003;color:#ffefc9;min-height:44px;padding:8px 14px;font-family:Arial,sans-serif;font-size:.95rem;font-weight:600;display:flex;gap:8px;align-items:center}.note{font-size:1.2rem;color:#ffe1a0}
+.panel{border:1px solid #d5af6c;border-radius:20px;overflow:hidden;background:#10342f;box-shadow:0 12px 40px #0008,0 0 25px #e4b85c22}
+.stage{animation:appear .45s ease both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.scene{position:relative;overflow:hidden;isolation:isolate;background:#152f39}
+.scene img{display:block;width:100%;height:auto;object-fit:cover}.scene.entry-scene img{aspect-ratio:4/4.8;object-position:center 8%}.scene.tree-scene img{aspect-ratio:3/4;object-position:center 0%;max-height:none}.scene.final-scene img{aspect-ratio:2/3;object-fit:cover}
+.scene:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07151b8c,transparent 35%,transparent 80%,#091e283a)}
+.scene:after{content:"";position:absolute;inset:7px;z-index:5;pointer-events:none;border:1px solid #ffdc8d9c;border-radius:15px 15px 7px 7px;box-shadow:0 0 8px #f4c27835}
+.title{position:absolute;z-index:3;inset:0 5% auto;padding-top:clamp(20px,5vw,36px);text-align:center;text-shadow:0 2px 6px #041427,0 0 13px #061828}
+.title h1,.title h2{color:#fff1ca;font-size:clamp(1.75rem,7vw,2.4rem);line-height:1.12;letter-spacing:-.03em}.title span{display:block;font-size:clamp(1.08rem,4.7vw,1.3rem);color:#fff8e6;font-weight:bold;line-height:1.22;margin-top:8px}
+.content{padding:18px 20px 24px;text-align:center;background:radial-gradient(ellipse at top,#204d40,#10342f 80%);border-top:1px solid #a68a4e}.content p{font-size:1.12rem;color:#fff4d6;line-height:1.55;margin-bottom:15px}
+.primary{min-height:56px;width:100%;padding:14px 13px;border-radius:12px;border:1px solid #fff2bd;color:#342312;background:linear-gradient(#fce2a4,#d6a64f);font-family:Arial,sans-serif;font-size:1.06rem;font-weight:700;line-height:1.3;box-shadow:0 4px 11px #0004,0 0 18px #f7bc4c26}.primary:active:not(:disabled){transform:translateY(1px)}.primary:disabled{opacity:.55}
+.secondary{display:block;width:100%;min-height:44px;margin:10px auto 0;padding:10px 12px;border:1px solid #b59862;border-radius:12px;color:#ffefcc;background:#173c36;font-family:Arial,sans-serif;font-size:.98rem;font-weight:600;line-height:1.3}
+.instruct{font-family:Arial,sans-serif;font-size:1rem!important;color:#fff3d4!important;line-height:1.38!important;margin-bottom:12px!important;font-weight:600}
+.toy-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:13px}
+.toy-button{width:100%;min-height:75px;border-radius:13px;border:1px solid #d8b576;background:#14332d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#fff3d5;font-family:Arial,sans-serif;font-size:.9rem;font-weight:700;line-height:1.2;padding:8px 2px}
+.toy-button[aria-pressed="true"]{background:#615032;border-color:#ffe8a6;color:#fff6cf;box-shadow:0 0 12px #f8d27626}.toy-button[aria-pressed="true"] .toy-name:after{content:" ✓";color:#fff0b7}
+.mini{width:24px;height:24px;border-radius:50%;display:block;background:radial-gradient(circle at 30% 25%,#fff5b1,#d6a73c 32%,#8d5312 84%);box-shadow:0 0 4px #0005,inset 0 0 0 1px #ffdc8388}
+.mini.red{background:radial-gradient(circle at 30% 25%,#ffaab2,#c52e3c 35%,#751019 84%)}.mini.blue{background:radial-gradient(circle at 30% 25%,#b4e1ff,#3c7db6 35%,#163159 84%)}
+.wish{background:#092823;border:1px solid #c9ab6a;border-radius:12px;min-height:105px;display:grid;gap:3px;align-content:center;padding:11px 12px;margin-bottom:10px}
+.wish strong{font-size:1.13rem;color:#ffdfa1;line-height:1.3}.wish span{font-size:1rem;line-height:1.42;color:#fff5da}
+.count{font-family:Arial,sans-serif;font-size:.96rem!important;color:#f4dfae!important;margin-bottom:11px!important;line-height:1.35!important}
+.decorations{position:absolute;inset:0;pointer-events:none;z-index:2}
+.bauble{position:absolute;left:var(--x);top:var(--y);width:clamp(33px,9vw,54px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);opacity:0;transition:opacity .28s,transform .28s cubic-bezier(.15,.85,.3,1.3);background:radial-gradient(circle at 29% 24%,#fff9cf,#fdcb57 25%,#ad5d0b 76%,#7f4210);box-shadow:0 5px 9px #0007,inset 0 0 0 1px #ffe4a8cc,0 0 14px #f6c75c55}
+.bauble:before{content:"";position:absolute;left:calc(50% - 6px);top:-5px;width:12px;height:7px;background:linear-gradient(90deg,#8b5a18,#ffda76,#91601c);border-radius:3px 3px 0 0;box-shadow:0 1px 2px #0005}
+.bauble:after{content:"";position:absolute;width:1px;height:17px;background:#ffdea0;left:50%;top:-21px}
+.bauble.red{background:radial-gradient(circle at 30% 23%,#ffd1cc,#c42c39 30%,#7a101c 80%,#480c14)}
+.bauble.blue{background:radial-gradient(circle at 30% 23%,#daf3ff,#337db0 30%,#143b79 80%,#08194f)}
+.bauble .pattern{position:absolute;inset:11%;border:1px solid #fff0ab9e;border-radius:50%;display:grid;place-items:center;color:#fff4cb;text-shadow:0 0 4px #573508;font-size:1.15rem;line-height:1}
+.bauble.placed{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.star{position:absolute;left:var(--star-x,50%);top:var(--star-y,27%);width:clamp(40px,10vw,62px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:.45s;filter:drop-shadow(0 0 10px #ffdf71)}
+.star:before{content:"";display:block;width:100%;height:100%;background:linear-gradient(135deg,#fffadb,#ffdb5b 32%,#ed9826 60%,#ffe8aa 85%);clip-path:polygon(50% 0,62% 35%,100% 37%,70% 59%,81% 100%,50% 76%,19% 100%,30% 59%,0 37%,38% 35%)}
+.star.placed{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.letter-stage{position:relative;padding:26px 13px 15px;background:linear-gradient(#0b282dcc,#10332fe6),url(tree.webp) center/cover}
+.letter{position:relative;background:radial-gradient(ellipse at 45% 28%,#fff9e2,#f3dfb2);color:#4b3324;padding:29px 21px 24px;border:2px solid #ad7b36;border-radius:12px;text-align:center;box-shadow:0 7px 22px #0006,inset 0 0 26px #a6722922}.letter:before{content:"";position:absolute;inset:7px;border:1px solid #b68b49;border-radius:6px;pointer-events:none}
+.ornament{display:block;color:#a34132;font-size:1.6rem;line-height:1;margin:0 0 16px}.letter h2{color:#7d1e2b;font-size:clamp(1.55rem,6vw,2rem);line-height:1.23;margin-bottom:14px}.letter p{font-size:1.1rem;line-height:1.58;margin:0 0 13px;text-align:left}.letter .center{text-align:center;font-size:1.28rem;font-weight:700;color:#7e202b;margin:17px 0 11px;line-height:1.3}.letter .signature{color:#7d1e2b;font-size:1.12rem;font-style:italic;text-align:center;margin:8px 0 2px}.letter-stage .primary{margin-top:16px}
+.signoff{font-style:italic;color:#ffdfa1!important;font-size:1.16rem!important}
+.snow,.confetti{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.flake{position:absolute;top:-16px;left:var(--x);background:#fffad6;border-radius:50%;width:var(--s);height:var(--s);opacity:.7;box-shadow:0 0 5px #fff;animation:snow var(--d) var(--delay) linear infinite}@keyframes snow{to{transform:translate(48px,720px);opacity:.1}}
+.spark{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:burst var(--d) ease-out forwards}@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25)}}
+@media(min-width:650px){.app{padding-top:18px}.scene.entry-scene img{max-height:560px}}
+@media(max-width:360px){html{font-size:16px}.app{padding:7px 6px 14px}.content{padding:15px 13px 18px}.toy-button{font-size:.85rem}.letter{padding:27px 15px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}.snow,.confetti{display:none!important}}
+</style>
+</head>
+<body>
+<main class="app" aria-label="Новогоднее поздравление для наших дорогих">
+  <div class="soundbar"><button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Включить новогоднюю музыку"><span class="note" aria-hidden="true">♫</span><span id="soundText">Включить музыку</span></button></div>
+  <audio id="music" src="elochka.mp3" preload="metadata" loop></audio>
+  <article class="panel">
+    <section class="stage" id="entry" aria-labelledby="entryTitle">
+      <div class="scene entry-scene">
+        <img src="entry.webp" alt="Волшебный заснеженный сад с сияющими фонарями и празднично украшенной калиткой" fetchpriority="high">
+        <div class="title"><h1 id="entryTitle" tabindex="-1">Наши дорогие!</h1><span>С Новым 2027 годом!</span></div>
+        <div class="snow" aria-hidden="true"></div>
+      </div>
+      <div class="content">
+        <p>Пусть новый год начнётся с маленького чуда. Приглашаем вас в нашу зимнюю сказку!</p>
+        <button id="enter" class="primary" type="button">Войти в волшебный сад</button>
+      </div>
+    </section>
+    <section class="stage" id="treeStage" aria-labelledby="treeTitle" hidden>
+      <div class="scene tree-scene">
+        <img src="tree.webp" alt="Зелёная новогодняя ёлочка с золотой гирляндой, которую можно украсить игрушками">
+        <div class="title"><h2 id="treeTitle" tabindex="-1">Ёлка счастья</h2><span>Украсьте ёлочку</span></div>
+        <div class="decorations" aria-hidden="true">
+          <div class="bauble red" id="baubleHealth" style="--x:38%;--y:56%"><span class="pattern">✦</span></div>
+          <div class="bauble" id="baubleJoy" style="--x:61%;--y:66%"><span class="pattern">✦</span></div>
+          <div class="bauble blue" id="baubleLove" style="--x:50%;--y:43%"><span class="pattern">♥</span></div>
+          <div class="star" id="star"></div>
+        </div>
+      </div>
+      <div class="content">
+        <p class="instruct">Нажмите на игрушку, чтобы повесить её на ёлку и открыть пожелание.</p>
+        <div class="toy-buttons">
+          <button type="button" class="toy-button" data-toy="health" aria-label="Повесить игрушку здоровья" aria-pressed="false"><span class="mini red" aria-hidden="true"></span><span class="toy-name">Здоровье</span></button>
+          <button type="button" class="toy-button" data-toy="joy" aria-label="Повесить игрушку радости" aria-pressed="false"><span class="mini" aria-hidden="true"></span><span class="toy-name">Радость</span></button>
+          <button type="button" class="toy-button" data-toy="love" aria-label="Повесить игрушку любви" aria-pressed="false"><span class="mini blue" aria-hidden="true"></span><span class="toy-name">Любовь</span></button>
+        </div>
+        <div class="wish" role="status" aria-live="polite"><strong id="wishTitle">В каждой игрушке — доброе пожелание</strong><span id="wishText">Пусть ёлочка засияет чудесным светом!</span></div>
+        <p class="count" id="count" aria-live="polite">На ёлке 0 из 3 игрушек</p>
+        <button id="openLetter" class="primary" type="button" disabled>Открыть поздравление</button>
+        <button id="all" type="button" class="secondary">Повесить все игрушки</button>
+      </div>
+    </section>
+    <section class="stage letter-stage" id="letterStage" aria-labelledby="letterTitle" hidden>
+      <div class="letter">
+        <span class="ornament" aria-hidden="true">✦ ❦ ✦</span>
+        <h2 id="letterTitle" tabindex="-1">Наши дорогие!</h2>
+        <p>От всей души поздравляем вас с Новым 2027 годом!</p>
+        <p>Желаем вам крепкого здоровья, душевного тепла и долгих счастливых лет рядом друг с другом.</p>
+        <p>Пусть ваш дом всегда будет полон уюта, улыбок, добрых разговоров и радостных встреч с родными. Пусть близкие радуют своим вниманием, а на сердце будет спокойно и светло.</p>
+        <p>Пусть новый год бережно хранит всё, что вам дорого, и щедро дарит новые счастливые мгновения. Желаем мира, благополучия и исполнения добрых желаний!</p>
+        <p class="center">Будьте здоровы и счастливы!</p>
+        <p class="signature">С любовью и теплом,<br>Серёжа и Анастасия</p>
+        <span class="ornament" aria-hidden="true" style="margin:15px 0 0">✦ ❦ ✦</span>
+      </div>
+      <button id="showFinal" class="primary" type="button">Пусть сбудутся желания!</button>
+    </section>
+    <section class="stage" id="finalStage" aria-labelledby="finalTitle" hidden>
+      <div class="scene final-scene">
+        <img src="final.webp" alt="Роскошная украшенная ёлка с сияющей звездой, подарками и праздничными огнями">
+        <div class="title"><h2 id="finalTitle" tabindex="-1">С Новым<br>2027 годом!</h2><span>Наши дорогие!</span></div>
+        <div class="snow" aria-hidden="true"></div><div class="confetti" id="confetti" aria-hidden="true"></div>
+      </div>
+      <div class="content">
+        <p>Пусть ваше семейное счастье с каждым годом становится только крепче!</p>
+        <p class="signoff">Обнимаем, с самыми добрыми пожеланиями!<br>Серёжа и Анастасия</p>
+        <button id="salute" class="primary" type="button">Зажечь праздничный салют!</button>
+        <button id="restart" class="secondary" type="button">Посмотреть сказку сначала</button>
+      </div>
+    </section>
+  </article>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const music=$('music'),sound=$('sound'),soundText=$('soundText');let attempted=false,muteExplicit=false;
+music.volume=.48;
+function syncSound(){const on=!music.paused;sound.setAttribute('aria-pressed',String(on));sound.setAttribute('aria-label',on?'Выключить новогоднюю музыку':'Включить новогоднюю музыку');soundText.textContent=on?'Выключить музыку':'Включить музыку'}
+async function play(){try{await music.play()}catch(e){}syncSound()}
+sound.addEventListener('click',()=>{if(music.paused){muteExplicit=false;play()}else{muteExplicit=true;music.pause();syncSound()}});
+music.addEventListener('play',syncSound);music.addEventListener('pause',syncSound);music.addEventListener('error',syncSound);
+const stages=['entry','treeStage','letterStage','finalStage'];
+function show(id){stages.forEach(x=>{$(x).hidden=x!==id});window.scrollTo({top:0,behavior:'instant'});$(id).querySelector('h1,h2')?.focus({preventScroll:true})}
+const wishes={
+ health:{title:'Игрушка здоровья',text:'Пусть у вас всегда будут силы, бодрость и хорошее самочувствие, а каждый день приносит радость.',ball:'baubleHealth',label:'здоровья'},
+ joy:{title:'Игрушка радости',text:'Пусть новый год будет богат на улыбки, приятные встречи, добрые новости и счастливые моменты.',ball:'baubleJoy',label:'радости'},
+ love:{title:'Игрушка любви',text:'Пусть в вашем доме всегда царят взаимопонимание, забота, душевное тепло и семейное счастье.',ball:'baubleLove',label:'любви'}
+};
+const toyButtons=[...document.querySelectorAll('[data-toy]')],placed=new Set();
+function hang(key){const w=wishes[key];if(!w)return;placed.add(key);$(w.ball).classList.add('placed');const b=toyButtons.find(b=>b.dataset.toy===key);b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Игрушка '+w.label+' на ёлке — прочитать пожелание');$('wishTitle').textContent=w.title;$('wishText').textContent=w.text;$('count').textContent='На ёлке '+placed.size+' из 3 игрушек';$('openLetter').disabled=placed.size!==3;$('all').hidden=placed.size===3;if(placed.size===3){$('star').classList.add('placed');$('count').textContent='Ёлочка нарядная! Поздравление ждёт вас.'}}
+toyButtons.forEach(b=>b.addEventListener('click',()=>hang(b.dataset.toy)));
+$('all').addEventListener('click',()=>{Object.keys(wishes).forEach(hang);$('wishTitle').textContent='Пусть сбудутся все пожелания!';$('wishText').textContent='Здоровья, радости и любви вам, наши дорогие!'});
+$('enter').addEventListener('click',()=>{if(!attempted&&!muteExplicit){attempted=true;play()}show('treeStage')});
+$('openLetter').addEventListener('click',()=>{if(placed.size===3)show('letterStage')});
+$('showFinal').addEventListener('click',()=>{show('finalStage');salute()});
+const motion=matchMedia('(prefers-reduced-motion: reduce)');let timer=0;
+function salute(){if(motion.matches)return;const area=$('confetti');clearTimeout(timer);area.replaceChildren();const groups=[['22%','22%'],['79%','20%'],['45%','46%'],['13%','65%'],['84%','60%']],colors=['#fff2b0','#ffbe55','#ffd1bd','#fdf8dc','#b5e3ff','#ffdb78'];for(const [x,y] of groups){for(let i=0;i<24;i++){let p=document.createElement('i');p.className='spark';let a=i/24*Math.PI*2,d=50+Math.random()*120;p.style.setProperty('--x',x);p.style.setProperty('--y',y);p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.setProperty('--c',colors[i%colors.length]);p.style.setProperty('--d',(1.1+Math.random()*.95)+'s');area.append(p)}}timer=setTimeout(()=>area.replaceChildren(),2200)}
+$('salute').addEventListener('click',salute);
+$('restart').addEventListener('click',()=>{placed.clear();for(const b of toyButtons){const w=wishes[b.dataset.toy];$(w.ball).classList.remove('placed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Повесить игрушку '+w.label)}$('star').classList.remove('placed');$('wishTitle').textContent='В каждой игрушке — доброе пожелание';$('wishText').textContent='Пусть ёлочка засияет чудесным светом!';$('count').textContent='На ёлке 0 из 3 игрушек';$('openLetter').disabled=true;$('all').hidden=false;clearTimeout(timer);$('confetti').replaceChildren();show('entry')});
+document.querySelectorAll('.snow').forEach(area=>{for(let i=0;i<21;i++){let f=document.createElement('i');f.className='flake';f.style.setProperty('--x',((i*37+7)%100)+'%');f.style.setProperty('--s',(2+i%4)+'px');f.style.setProperty('--d',(5+i%7)+'s');f.style.setProperty('--delay',(-i*.65)+'s');area.append(f)}});syncSound();
+</script>
+</body>
+</html>

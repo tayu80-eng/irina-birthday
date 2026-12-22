@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102744">
+<meta name="description" content="Новогоднее поздравление Лилии Нуровне от Серёжи и Анастасии">
+<title>Лилия Нуровна, с Новым 2027 годом!</title>
+<style>
+:root{color-scheme:dark;--navy:#08172b;--blue:#102945;--gold:#ffdf91;--light:#fff1d2;--cream:#fff8e2;--red:#8e1726;--ink:#17263a}
+*{box-sizing:border-box}
+html{min-height:100%;font-size:17px}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 5%,#244b69 0,#10263e 34%,#08172b 72%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #fff4bf;outline-offset:4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.app{position:relative;width:min(100%,520px);margin:0 auto;padding:12px 12px max(16px,env(safe-area-inset-bottom));isolation:isolate}
+.soundbar{display:flex;justify-content:flex-end;margin-bottom:8px;position:relative;z-index:5}
+.sound{display:flex;align-items:center;gap:7px;min-height:44px;background:#102840;color:#fff4d6;border:1px solid #d6af60;border-radius:26px;padding:7px 15px;font-family:Arial,sans-serif;font-size:.88rem;font-weight:600;box-shadow:0 6px 12px #0002}
+.sound .note{font-size:1.25rem;color:var(--gold)}
+.panel{position:relative;overflow:hidden;border:1px solid #d7ae5b;border-radius:22px;background:#0f2540;box-shadow:0 14px 40px #0006,0 0 24px #d4ae4e18}
+.stage{animation:appear .5s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.scene{position:relative;overflow:hidden;isolation:isolate;background:#142b44}
+.scene img{display:block;width:100%;height:auto;aspect-ratio:4/4.55;object-fit:cover;object-position:center 55%}
+.scene.house img{object-position:center 8%;aspect-ratio:4/4.8}
+.scene.room img{object-position:center 100%;aspect-ratio:4/4.7}
+.scene.final img{object-position:center;aspect-ratio:2/3;max-height:none}
+.scene:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07152a90,transparent 35%,transparent 79%,#0b1c3355)}
+.scene:after{content:"";position:absolute;inset:7px;z-index:3;pointer-events:none;border:1px solid #ffdfa389;border-radius:15px 15px 7px 7px;box-shadow:inset 0 0 20px #0002}
+.scene-title{position:absolute;z-index:2;inset:0 8% auto;padding-top:clamp(23px,6.5vw,36px);text-align:center;text-shadow:0 2px 6px #05182c,0 0 17px #091528}
+h1,h2,p{margin:0}
+.scene-title h1,.scene-title h2{color:#fff3ce;font-size:clamp(1.75rem,7vw,2.4rem);line-height:1.14;letter-spacing:-.04em;font-weight:700}
+.scene-title .sub{display:block;font-size:clamp(1.1rem,4.7vw,1.35rem);line-height:1.2;color:#fff6e3;margin-top:8px;font-weight:700}
+.content{padding:21px 20px 24px;text-align:center;background:radial-gradient(ellipse at top,#193654,#10263e 75%);border-top:1px solid #d4af69}
+.content p{font-size:1.11rem;line-height:1.55;color:#fff5da;margin:0 auto 17px;max-width:25em}
+.primary{padding:15px 18px;min-height:56px;width:100%;border-radius:14px;background:linear-gradient(180deg,#f9dfa1,#d6a652);border:1px solid #ffe6aa;color:#3e240e;font-family:Arial,sans-serif;font-weight:700;font-size:1.08rem;box-shadow:0 5px 13px #0004,0 0 21px #f4c96822;line-height:1.27}
+.primary:not(:disabled):active{transform:translateY(1px)}
+.primary:disabled{opacity:.55;color:#312315}
+.secondary{display:block;margin:11px auto 0;min-height:44px;width:100%;padding:10px 12px;border:1px solid #bc9c69;border-radius:12px;color:#ffedc5;background:#162f49;font-family:Arial,sans-serif;font-size:1rem;font-weight:600;line-height:1.25}
+.small{font-size:.92rem!important;color:#e5ca92!important;margin-bottom:12px!important;font-family:Arial,sans-serif;line-height:1.4!important}
+.room{--candles-bottom:17%;--candles-width:87%}
+.candles{display:flex;align-items:flex-end;justify-content:space-between;position:absolute;z-index:4;bottom:var(--candles-bottom);left:50%;transform:translateX(-50%);width:var(--candles-width);gap:10px;pointer-events:none}
+.candle{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:76px;width:29%;min-height:116px;border:0;background:transparent;padding:0;color:#ffedd2;pointer-events:auto;isolation:isolate}
+.candle-wax{height:clamp(48px,12vw,70px);width:40px;border-radius:9px 9px 5px 5px;background:linear-gradient(90deg,#d9bc79,#fff2cb 27%,#f8e2af 74%,#b9934f);box-shadow:inset 0 2px 3px #fff2c4,inset -3px -4px 5px #ad864b55,0 4px 12px #0008;position:relative;display:block;margin-bottom:5px}
+.candle:nth-child(2){transform:translateY(25px)}
+.candle:nth-child(2) .candle-wax{height:clamp(48px,12vw,65px);background:linear-gradient(90deg,#973027,#d45d4a 30%,#b74636 75%,#7d201a)}
+.candle:nth-child(3) .candle-wax{height:clamp(58px,14vw,80px)}
+.candle-wax:before{position:absolute;content:"";top:-6px;background:#2c2522;height:8px;width:3px;left:calc(50% - 1.5px);border-radius:3px}
+.flame{position:absolute;width:18px;height:29px;left:calc(50% - 9px);top:-31px;border-radius:70% 22% 64% 40%;transform:rotate(5deg);background:radial-gradient(ellipse at 46% 80%,#fff5cd 0 16%,#ffdd76 32%,#ffad2e 59%,#f56704 74%,#d94f0066 88%);box-shadow:0 0 8px #fff5b4,0 0 20px 5px #ffad46a6,0 0 48px 20px #ffb34e44;opacity:0;transition:opacity .2s}
+.candle.lit .flame{opacity:1;animation:flicker 1.5s ease-in-out infinite alternate}
+@keyframes flicker{0%{transform:rotate(-5deg) scaleX(.9)}30%{transform:rotate(7deg) scaleY(1.07)}60%{transform:rotate(-3deg) scaleX(1.05)}100%{transform:rotate(4deg) scaleY(.95)}}
+.candle-label{position:relative;padding:6px 8px;width:100%;min-height:39px;border-radius:18px;font-family:Arial,sans-serif;font-size:.88rem;line-height:1.15;background:#14243be8;border:1px solid #eac57c;display:grid;place-items:center;box-shadow:0 3px 8px #0004}
+.candle.lit .candle-label{background:#694324;border-color:#ffe29e;color:#fff3d4}
+.wish{background:#0b1d32;border:1px solid #bd9a58;border-radius:14px;padding:14px 12px;margin-bottom:14px;min-height:96px;display:grid;gap:5px;align-content:center}
+.wish strong{font-size:1.18rem;color:#ffe0a2}
+.wish span{font-size:1rem;line-height:1.45;color:#fff4dc}
+.wishes-wrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.wish-chip{display:block;padding:5px 8px;font-family:Arial,sans-serif;font-size:.85rem;color:#e5d6b7;border:1px solid #b1a18160;border-radius:20px;background:#092137;line-height:1.3}
+.wish-chip.done{color:#fff7d5;background:#6c4a24;border-color:#ffd891}
+.letter-stage{position:relative;padding:28px 13px 15px;min-height:90vh;background:linear-gradient(180deg,#07172b80,#10263ef0),url(room.webp) center/cover}
+.letter{position:relative;color:#4c281d;background:radial-gradient(ellipse at 46% 35%,#fff8df,#f2deb4);border:2px solid #aa742e;box-shadow:0 7px 23px #0007,inset 0 0 25px #c3892f25;border-radius:12px;padding:32px 22px 24px;text-align:center}
+.letter:before{content:"";position:absolute;inset:7px;border:1px solid #b58b4b;border-radius:6px;pointer-events:none}
+.letter .ornament{display:block;color:#9e3f2a;font-size:1.6rem;line-height:1;margin:0 0 16px}
+.letter h2{font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.18;color:#7b1925;margin-bottom:17px}
+.letter p{font-size:1.1rem;line-height:1.56;margin-bottom:13px;text-align:left}
+.letter .center{text-align:center;font-size:1.3rem;font-weight:700;color:#811d28;margin:17px auto 12px;line-height:1.2}
+.letter .signature{color:#7b1925;font-style:italic;text-align:center;font-size:1.12rem;margin:6px 0 1px}
+.letter-stage .primary{margin-top:16px}
+.final-content p{margin-bottom:13px}
+.final-content .signoff{font-style:italic;color:#ffdfa1;font-size:1.17rem}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.spark{position:absolute;left:var(--x);top:var(--y);height:7px;width:7px;background:var(--c);box-shadow:0 0 10px var(--c);border-radius:50%;animation:burst var(--d) ease-out forwards;transform:translate(0,0)}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25)}}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.flake{position:absolute;top:-16px;left:var(--x);background:#fffad6;border-radius:50%;width:var(--s);height:var(--s);opacity:.7;box-shadow:0 0 5px #fff;animation:snow var(--d) var(--delay) linear infinite}
+@keyframes snow{to{transform:translate(45px,600px);opacity:.1}}
+@media(min-width:650px){.app{padding-top:18px}.scene img{max-height:560px}.scene-title{padding-top:35px}}
+@media(max-width:360px){html{font-size:16px}.app{padding:7px 6px 14px}.content{padding:16px 14px 18px}.candle-label{font-size:.8rem;padding:5px 3px}.letter{padding:27px 15px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}.snow,.confetti{display:none!important}}
+</style>
+</head>
+<body>
+<main class="app" aria-label="Новогодняя сказка для Лилии Нуровны">
+<div class="soundbar"><button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Включить новогоднюю музыку"><span class="note" aria-hidden="true">♫</span><span id="soundText">Включить музыку</span></button></div>
+<audio id="music" src="elochka.mp3" preload="metadata" loop></audio>
+<article class="panel">
+<section class="stage" id="entry" aria-labelledby="entryTitle">
+  <div class="scene house">
+    <img src="house.webp" alt="Заснеженный зимний домик с золотистыми светящимися окнами и украшенной ёлкой" fetchpriority="high">
+    <div class="scene-title"><h1 id="entryTitle" tabindex="-1">Дорогая Лилия<br>Нуровна!</h1><span class="sub">С Новым 2027 годом!</span></div>
+    <div class="snow" aria-hidden="true"></div>
+  </div>
+  <div class="content">
+    <p>Пусть этот зимний вечер принесёт Вам тепло, улыбку и капельку настоящего волшебства.</p>
+    <button class="primary" type="button" id="enter">Войти в сказочный домик</button>
+  </div>
+</section>
+<section class="stage" id="candlesStage" aria-labelledby="candlesTitle" hidden>
+  <div class="scene room">
+    <img src="room.webp" alt="Уютная праздничная гостиная с камином, нарядной ёлкой и волшебной шкатулкой">
+    <div class="scene-title"><h2 id="candlesTitle" tabindex="-1">Огоньки добра</h2><span class="sub">Зажгите три свечи</span></div>
+    <div class="candles">
+      <button class="candle" type="button" data-candle="health" aria-label="Зажечь свечу здоровья" aria-pressed="false"><span class="candle-wax" aria-hidden="true"><span class="flame"></span></span><span class="candle-label">Здоровье</span></button>
+      <button class="candle" type="button" data-candle="joy" aria-label="Зажечь свечу радости" aria-pressed="false"><span class="candle-wax" aria-hidden="true"><span class="flame"></span></span><span class="candle-label">Радость</span></button>
+      <button class="candle" type="button" data-candle="peace" aria-label="Зажечь свечу душевного покоя" aria-pressed="false"><span class="candle-wax" aria-hidden="true"><span class="flame"></span></span><span class="candle-label">Покой</span></button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="wish" id="wish" role="status" aria-live="polite"><strong id="wishTitle">В каждой свече — пожелание</strong><span id="wishText">Нажмите на любую свечу, чтобы зажечь её и прочитать пожелание.</span></div>
+    <p class="small" id="count" aria-live="polite">Зажжено 0 из 3 свечей</p>
+    <button class="primary" type="button" id="openBox" disabled>Открыть волшебную шкатулку</button>
+    <button class="secondary" type="button" id="lightAll">Зажечь все свечи</button>
+  </div>
+</section>
+<section class="stage letter-stage" id="letterStage" aria-labelledby="letterTitle" hidden>
+  <div class="letter">
+    <span class="ornament" aria-hidden="true">✦ ❦ ✦</span>
+    <h2 id="letterTitle" tabindex="-1">Дорогая Лилия Нуровна!</h2>
+    <p>От всей души поздравляем Вас с Новым 2027 годом!</p>
+    <p>Желаем Вам крепкого здоровья, душевного спокойствия, благополучия и много-много светлых, радостных дней.</p>
+    <p>Пусть в Вашем доме всегда царят уют и тепло, рядом будут дорогие сердцу люди, а каждый день приносит добрые новости, приятные встречи и маленькие радости.</p>
+    <p>Пусть новый год будет щедрым на счастливые мгновения, а всё хорошее, о чём Вы мечтаете, непременно сбудется!</p>
+    <p class="center">Счастья Вам и всего самого доброго!</p>
+    <p class="signature">С теплом и уважением,<br>Серёжа и Анастасия</p>
+    <span class="ornament" aria-hidden="true" style="margin:15px 0 0">✦ ❦ ✦</span>
+  </div>
+  <button class="primary" type="button" id="showFinal">Открыть новогоднее чудо</button>
+</section>
+<section class="stage" id="finalStage" aria-labelledby="finalTitle" hidden>
+  <div class="scene final">
+    <img src="final.webp" alt="Сияющая рождественская ёлка с подарками, золотыми огнями и праздничным салютом">
+    <div class="scene-title"><h2 id="finalTitle" tabindex="-1">С Новым<br>2027 годом!</h2><span class="sub">Лилия Нуровна!</span></div>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+  <div class="content final-content">
+    <p>Пусть каждый день нового года будет согрет теплом, добротой и любовью.</p>
+    <p class="signoff">С самыми тёплыми пожеланиями,<br>Серёжа и Анастасия</p>
+    <button class="primary" id="salute" type="button">Зажечь праздничный салют!</button>
+    <button class="secondary" id="restart" type="button">Посмотреть сказку сначала</button>
+  </div>
+</section>
+</article>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const music=$('music'), sound=$('sound'), soundText=$('soundText');
+const ids=['entry','candlesStage','letterStage','finalStage'];
+let muteExplicit=false, started=false, current='entry';
+music.volume=.48;
+function updateSound(){const on=!music.paused;sound.setAttribute('aria-pressed',String(on));sound.setAttribute('aria-label',on?'Выключить новогоднюю музыку':'Включить новогоднюю музыку');soundText.textContent=on?'Выключить музыку':'Включить музыку'}
+async function playMusic(){try{await music.play()}catch(e){}updateSound()}
+sound.addEventListener('click',()=>{if(music.paused){muteExplicit=false;playMusic()}else{muteExplicit=true;music.pause();updateSound()}});
+music.addEventListener('play',updateSound);music.addEventListener('pause',updateSound);music.addEventListener('error',updateSound);
+function show(id){for(const x of ids)$(x).hidden=x!==id;current=id;window.scrollTo({top:0,behavior:'instant'});const heading=$(id).querySelector('h1,h2');if(heading)heading.focus({preventScroll:true})}
+const wishes={
+ health:['Свеча здоровья','Пусть каждый день дарит Вам крепкое здоровье, бодрость, силы и хорошее самочувствие.','Свеча здоровья'],
+ joy:['Свеча радости','Пусть в Вашей жизни будет больше улыбок, добрых новостей и счастливых встреч с близкими.','Свеча радости'],
+ peace:['Свеча душевного покоя','Пусть в сердце всегда живут спокойствие и надежда, а дома царят уют, мир и благополучие.','Свеча душевного покоя']
+};
+const buttons=Array.from(document.querySelectorAll('[data-candle]')),lit=new Set();
+function light(key){if(!wishes[key])return;lit.add(key);const button=buttons.find(b=>b.dataset.candle===key);button.classList.add('lit');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label',wishes[key][2]+' зажжена — прочитать пожелание');$('wishTitle').textContent=wishes[key][0];$('wishText').textContent=wishes[key][1];$('count').textContent='Зажжено '+lit.size+' из 3 свечей';$('openBox').disabled=lit.size!==3;$('lightAll').hidden=lit.size===3;if(lit.size===3){$('count').textContent='Все три свечи зажжены! Шкатулка ждёт Вас.'}}
+buttons.forEach(b=>b.addEventListener('click',()=>light(b.dataset.candle)));
+$('lightAll').addEventListener('click',()=>{for(const key of Object.keys(wishes))light(key);$('wishTitle').textContent='Пусть сбудутся все пожелания!';$('wishText').textContent='Здоровья, радости и душевного покоя Вам, Лилия Нуровна.'});
+$('enter').addEventListener('click',()=>{if(!started&&!muteExplicit){started=true;playMusic()}show('candlesStage')});
+$('openBox').addEventListener('click',()=>{if(lit.size===3)show('letterStage')});
+$('showFinal').addEventListener('click',()=>{show('finalStage');salute()});
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let effectTimer=0;
+function salute(){if(motion.matches)return;const surface=$('confetti');clearTimeout(effectTimer);surface.replaceChildren();const groups=[['22%','27%'],['74%','19%'],['55%','43%'],['20%','64%'],['83%','56%']];const colors=['#ffe69c','#ffb64d','#fdf7da','#ffc2bb','#ffdd8a','#c1efff'];for(const [x,y] of groups){for(let i=0;i<24;i++){const spark=document.createElement('i');spark.className='spark';const a=i/24*Math.PI*2,dist=55+Math.random()*110;spark.style.setProperty('--x',x);spark.style.setProperty('--y',y);spark.style.setProperty('--dx',Math.cos(a)*dist+'px');spark.style.setProperty('--dy',Math.sin(a)*dist+'px');spark.style.setProperty('--c',colors[i%colors.length]);spark.style.setProperty('--d',(1.1+Math.random()*.85)+'s');surface.append(spark)}}effectTimer=setTimeout(()=>surface.replaceChildren(),2100)}
+$('salute').addEventListener('click',salute);
+$('restart').addEventListener('click',()=>{lit.clear();buttons.forEach(b=>{b.classList.remove('lit');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Зажечь свечу '+({health:'здоровья',joy:'радости',peace:'душевного покоя'}[b.dataset.candle]))});$('wishTitle').textContent='В каждой свече — пожелание';$('wishText').textContent='Нажмите на любую свечу, чтобы зажечь её и прочитать пожелание.';$('count').textContent='Зажжено 0 из 3 свечей';$('openBox').disabled=true;$('lightAll').hidden=false;clearTimeout(effectTimer);$('confetti').replaceChildren();show('entry')});
+document.querySelectorAll('.snow').forEach(surface=>{for(let i=0;i<19;i++){const f=document.createElement('i');f.className='flake';f.style.setProperty('--x',((i*37+7)%100)+'%');f.style.setProperty('--s',(2+(i%4))+'px');f.style.setProperty('--d',(5+i%7)+'s');f.style.setProperty('--delay',(-i*.63)+'s');surface.append(f)}});
+updateSound();
+</script>
+</body>
+</html>

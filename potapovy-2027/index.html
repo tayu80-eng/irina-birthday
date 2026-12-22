@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09182e">
+<meta name="description" content="Весёлое семейное новогоднее поздравление для Потаповых от Серёжи и Анастасии.">
+<title>Семья Потаповых, с Новым 2027 годом!</title>
+<link rel="preload" as="image" href="arrival.webp">
+<link rel="preload" as="image" href="gifts.webp">
+<style>
+:root{color-scheme:dark;--gold:#ffdf91;--cream:#fff8df;--night:#07162e;--wine:#8b2038}
+*{box-sizing:border-box}html{background:#071225}body{margin:0;color:var(--cream);font-family:Georgia,"Times New Roman",serif;min-height:100svh;background:radial-gradient(ellipse at 50% 12%,#21476a 0,#09172d 44%,#040c1b 100%);display:flex;justify-content:center}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.82;cursor:default}
+.shell{width:min(100%,520px);position:relative;min-height:100svh;overflow:hidden;isolation:isolate;box-shadow:0 0 90px #020711;border-left:1px solid #cfa86b50;border-right:1px solid #cfa86b50}
+.scene{position:relative;min-height:100svh;display:none;overflow:hidden}
+.scene.active{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;animation:arrive .53s ease both}
+@keyframes arrive{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+.illustration{width:100%;position:relative;aspect-ratio:2/3;background:#152b44;overflow:hidden;flex-shrink:0;container-type:inline-size}
+.illustration>img{width:100%;height:100%;object-fit:cover;display:block}
+.illustration:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#06162e6b,transparent 32%,transparent 86%,#08152d55);z-index:1}
+.hero-text{position:absolute;top:6%;left:5%;right:5%;text-align:center;z-index:4;text-shadow:0 2px 6px #000b,0 0 24px #09172d;pointer-events:none}
+.kicker{font:600 clamp(.76rem,3.3cqw,.92rem)/1.2 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#fff4d2;margin:0 0 10px}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,10.6cqw,3.6rem);line-height:1.04;font-weight:normal;font-style:italic;color:var(--gold);letter-spacing:-.02em}h2{font-size:clamp(2rem,7.8cqw,3rem);line-height:1.07;font-weight:normal;color:var(--gold);text-wrap:balance}
+.hero-text .sub{font-size:clamp(1.06rem,4.7cqw,1.4rem);margin:10px auto 0;max-width:95%;line-height:1.3;color:#fff5da}
+.footer-panel{flex:1;display:grid;place-items:center;align-content:center;gap:12px;padding:20px 17px max(21px,env(safe-area-inset-bottom));width:100%;text-align:center;background:radial-gradient(ellipse at 50% 0%,#4c203c 0%,#1d2240 56%,#0b1930 100%);border-top:1px solid #e8c17888}
+.footer-panel p{max-width:420px;color:#fff6dd;font-size:1.12rem;line-height:1.42;text-wrap:pretty}
+.cta{border:1px solid #ffe4a3;padding:14px 24px;border-radius:999px;background:linear-gradient(180deg,#fff1bc,#e8b65b);color:#32220f;font-size:1.1rem;font-weight:bold;box-shadow:0 8px 26px #0005,inset 0 1px 1px #fff;min-height:52px;max-width:100%;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px #f4c76955}.cta:active{transform:scale(.97)}
+.cta[hidden]{display:none}
+.sound{position:absolute;z-index:25;right:11px;top:11px;background:#0b1c34d1;border:1px solid #e4cf9980;color:#ffe4a0;border-radius:999px;padding:8px 12px;min-height:44px;font:600 .85rem/1.2 system-ui,sans-serif;backdrop-filter:blur(8px)}
+.sound:active{transform:scale(.95)}
+.snow{position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-30px;left:var(--x);color:#fff;font-size:var(--size);opacity:.72;text-shadow:0 0 6px #bde6ff;animation:fall var(--dur) linear var(--delay) infinite}
+@keyframes fall{to{transform:translate(var(--drift),calc(100svh + 60px)) rotate(240deg)}}
+.entry .hero-text{top:4.8%}
+.entry h1{font-size:clamp(2rem,8.8cqw,3rem)}
+.entry .hero-text .sub{margin-top:7px}
+.entry .greeting-name{display:block;color:#ffdfa0}
+.entry .sub{font-style:italic}
+.gifts .hero-text{top:6%}
+.gifts .hero-text h2{color:#ffe7aa;font-size:clamp(1.75rem,7.5cqw,2.7rem);font-style:italic}
+.gifts .hero-text .sub{font-size:clamp(1rem,4.3cqw,1.27rem)}
+.gift-hotspot{position:absolute;z-index:5;left:var(--left);top:var(--top);width:var(--w);height:var(--h);border:1px solid #fff2bb82;border-radius:15px;background:#ffedb40a;box-shadow:0 0 16px #ffda7d66;animation:glow 2.4s ease-in-out infinite;transition:opacity .3s,background .3s}
+.gift-hotspot.done{border-color:#ffe8bada;background:#ffe8ba28;animation:none;box-shadow:0 0 20px #ffc96150}
+.gift-hotspot.done:after{content:"✓";position:absolute;right:5%;top:5%;display:grid;place-items:center;width:34px;height:34px;color:#213b23;background:#e2ffc5;border-radius:50%;font:bold 20px system-ui}
+@keyframes glow{50%{box-shadow:0 0 30px 6px #ffe4a270}}
+.gift-controls{width:100%;display:flex;gap:7px;justify-content:center}
+.pick{flex:1;min-width:0;padding:13px 5px;border:1px solid #e5b97fbe;border-radius:12px;color:#fff3dc;font-size:1rem;line-height:1.2;box-shadow:0 4px 10px #0005;transition:transform .2s;min-height:50px;text-align:center}
+.pick:active{transform:scale(.96)}
+.pick[data-gift="0"]{background:linear-gradient(#bd3950,#81172b)}.pick[data-gift="1"]{background:linear-gradient(#236f53,#124733)}.pick[data-gift="2"]{background:linear-gradient(#376cba,#183a72)}
+.pick.done{border-color:#ddffc6;color:#e8ffca}
+.gift-wish{width:100%;padding:14px 13px;border:1px solid #e0ba7880;border-radius:16px;background:#0d1837bb;min-height:95px;display:grid;place-items:center}
+.gift-wish strong{display:block;color:#ffe3a2;font-size:1.16rem;line-height:1.28;margin-bottom:4px}
+.gift-wish p{font-size:1.08rem;line-height:1.42}
+.gift-progress{color:#ffe7b3;font-size:.95rem;font-family:system-ui,sans-serif;font-weight:600}
+.letter{padding:80px 15px 34px;background:linear-gradient(#07152b88,#07152bd9),url('gifts.webp') center/cover no-repeat;text-align:center;justify-content:center!important}
+.paper{position:relative;width:100%;max-width:470px;padding:31px 20px 25px;display:grid;gap:15px;justify-items:center;align-items:start;background:radial-gradient(ellipse at 50% 15%,#fff9e6,#faedcf 85%);color:#17243a;border:1px solid #ceab64;border-radius:8px 8px 24px 8px;box-shadow:0 18px 58px #000a}
+.paper:before{content:"";position:absolute;inset:8px;border:1px solid #a87d4270;pointer-events:none;border-radius:5px 5px 17px 5px}
+.paper h2{color:#8e2436;font-size:clamp(1.8rem,7.5vw,2.7rem);font-style:italic;font-weight:bold;line-height:1.05}
+.paper .letter-kicker{font:700 .83rem/1.2 system-ui,sans-serif;letter-spacing:.1em;color:#8f6c37;text-transform:uppercase}
+.paper p{font-size:clamp(1.06rem,4.4vw,1.23rem);line-height:1.5;text-wrap:pretty}
+.orders{margin:0;padding:0;list-style:none;display:grid;gap:7px;text-align:left;width:100%;font-size:clamp(1.02rem,4vw,1.15rem);line-height:1.42}
+.orders li{position:relative;padding-left:22px}
+.orders li:before{content:"✦";position:absolute;left:0;top:0;color:#b2782d}
+.paper .signature{color:#862c37;font-size:1.18rem;font-weight:bold}
+.seal{width:64px;height:64px;display:grid;place-items:center;background:radial-gradient(circle at 35% 20%,#ef6f6b,#ad263e 40%,#70162b 75%);border:3px double #f5bc8b;box-shadow:0 5px 15px #7f272b66;color:#ffe8ae;font-size:1.14rem;border-radius:50%;font-weight:bold;transform:rotate(-8deg)}
+.letter .cta{margin-top:20px}
+.final-greeting{position:absolute;top:3%;left:5%;right:5%;z-index:4;text-shadow:0 2px 6px #10142c,0 0 25px #0e1c47;color:#fff4db;pointer-events:none;text-align:center}
+.final-greeting h2{display:grid;justify-items:center;gap:4px;font-size:clamp(1.6rem,6.6cqw,2.7rem);font-weight:normal;font-style:italic;line-height:1.04;color:#fff5da}
+.final-greeting .year-line{display:flex;gap:.22em;align-items:baseline;white-space:nowrap;font-size:clamp(1rem,5.15cqw,1.8rem)}
+.final-greeting .year-shine{font-size:clamp(2.6rem,12.5cqw,4rem);font-style:normal;line-height:.98;font-weight:bold;letter-spacing:-.04em;color:#ffe1a0;text-shadow:0 2px 0 #d9a64a,0 0 17px #ffd373aa,0 0 43px #ffae46aa;animation:yearGlow 3.5s ease-in-out infinite alternate}
+@keyframes yearGlow{from{filter:brightness(.95)}to{filter:brightness(1.18)}}
+.final-footer .final-sign{font-size:1.15rem;color:#ffe3a2;line-height:1.3;font-style:italic}
+.final-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;width:100%;margin-top:5px}
+.final-buttons .cta{font-size:1rem;padding:11px 20px;min-height:46px;color:#3b2509;background:linear-gradient(#fff0bd,#ecb64d);border-color:#ffe8a6}
+.replay{background:#172440aa;color:#ffe9b6;border:1px solid #d5bee19c;border-radius:999px;padding:11px 18px;font-size:1rem;min-height:46px}
+.fireworks{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.ray{position:absolute;left:var(--x);top:var(--y);height:2px;width:var(--tail);border-radius:100%;background:linear-gradient(90deg,transparent 0,var(--c) 58%,#fff 100%);box-shadow:0 0 6px var(--c);transform-origin:0 50%;opacity:0;animation:ray 1.65s cubic-bezier(.15,.55,.3,1) var(--d) both}
+.ray:after{content:"";position:absolute;right:0;top:-1px;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px var(--c)}
+@keyframes ray{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scaleX(.1)}14%{opacity:1}50%{opacity:.95}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scaleX(.18)}}
+.light{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 20px 10px var(--c);animation:flash 1.4s ease-out both}
+@keyframes flash{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(2.4)}}
+@media(min-width:650px){.shell{width:min(520px,calc(66.67svh - 60px));min-width:330px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.snow,.fireworks{display:none}}
+</style>
+</head>
+<body>
+<main class="shell" aria-label="Новогоднее поздравление семье Потаповых">
+<button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Включить звуковое сопровождение">♫ Музыка</button>
+<audio id="backgroundMusic" preload="metadata" loop src="elochka.mp3"></audio>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<section class="scene entry active" id="entry" aria-labelledby="entryTitle">
+ <div class="illustration">
+  <img src="arrival.webp" alt="Весёлый Дед Мороз с огромным мешком подарков на санях в заснеженной деревне">
+  <div class="hero-text"><p class="kicker">Срочная новогодняя доставка</p><h1 id="entryTitle">Семья<br><span class="greeting-name">Потаповых!</span></h1><p class="sub">Дед Мороз едет к вам!</p></div>
+ </div>
+ <div class="footer-panel"><p>Андрей, зови всех домашних: Дед Мороз прибыл! И, кажется, уже успел что-то перепутать…</p><button class="cta" type="button" data-next="gifts">Встречаем Деда Мороза!</button></div>
+</section>
+<section class="scene gifts" id="gifts" aria-labelledby="giftsTitle" hidden>
+ <div class="illustration">
+  <img src="gifts.webp" alt="У озадаченного Деда Мороза три подарка: красный, зелёный и синий">
+  <div class="hero-text"><h2 id="giftsTitle">Ой, Потаповы!<br>Я перепутал мешки!</h2><p class="sub">Помогите разобрать подарки.</p></div>
+  <div id="giftSparkles" class="fireworks" aria-hidden="true"></div>
+  <button type="button" class="gift-hotspot" data-gift="0" style="--left:3.3%;--top:64%;--w:29.5%;--h:20%" aria-label="Открыть красный подарок" aria-pressed="false"></button>
+  <button type="button" class="gift-hotspot" data-gift="1" style="--left:35.5%;--top:64%;--w:29.2%;--h:20%" aria-label="Открыть зелёный подарок" aria-pressed="false"></button>
+  <button type="button" class="gift-hotspot" data-gift="2" style="--left:66.8%;--top:64%;--w:30%;--h:20%" aria-label="Открыть синий подарок" aria-pressed="false"></button>
+ </div>
+ <div class="footer-panel">
+  <div class="gift-controls" aria-label="Выбери подарки">
+   <button type="button" class="pick" data-gift="0" aria-pressed="false">Красный</button>
+   <button type="button" class="pick" data-gift="1" aria-pressed="false">Зелёный</button>
+   <button type="button" class="pick" data-gift="2" aria-pressed="false">Синий</button>
+  </div>
+  <div class="gift-wish" id="giftWish" role="status" aria-live="polite"><p>Откройте любой подарок. В каждом есть волшебное пожелание!</p></div>
+  <div class="gift-progress" id="giftProgress">Открыто 0 из 3 подарков</div>
+  <button class="cta" id="toLetter" type="button" data-next="letter" hidden>Прочитать указ Деда Мороза</button>
+ </div>
+</section>
+<section class="scene letter" id="letter" aria-labelledby="letterTitle" hidden>
+ <article class="paper">
+  <p class="letter-kicker">Лично в руки семье Потаповых</p>
+  <h2 id="letterTitle">Шуточный указ<br>Деда Мороза № 2027</h2>
+  <p>Дорогие Потаповы!<br>В связи с наступлением Нового года постановляю:</p>
+  <ul class="orders">
+   <li>Смеяться громче боя курантов.</li>
+   <li>Отдыхать так, чтобы будильник завидовал.</li>
+   <li>Отпускать заботы и с удовольствием ловить счастливые моменты.</li>
+   <li>Исполнять мечты с особым усердием!</li>
+   <li>За плохое настроение — внеочередная порция объятий!</li>
+  </ul>
+  <p>Андрей, пусть в твоей семье всегда царят здоровье, радость, взаимная поддержка и домашнее тепло. Пусть дом будет полон смеха, а каждый день приносит добрые новости.</p>
+  <div class="seal" aria-label="Печать Деда Мороза">Д. М.</div>
+  <p class="signature">С Новым 2027 годом!<br>Серёжа и Анастасия</p>
+ </article>
+ <button class="cta" type="button" data-next="finale">А теперь — праздничный салют!</button>
+</section>
+<section class="scene finale" id="finale" aria-labelledby="finalTitle" hidden>
+ <div class="illustration">
+  <img src="final.webp" alt="Дед Мороз и Снегурочка поздравляют семью на фоне нарядной ёлки и праздничного салюта">
+  <div class="fireworks" id="finalFireworks" aria-hidden="true"></div>
+  <div class="final-greeting"><h2 id="finalTitle"><span>Потаповы!</span><span class="year-line"><span>С Новым</span> <span class="year-shine">2027</span> <span>годом!</span></span></h2></div>
+ </div>
+ <div class="footer-panel final-footer">
+  <p>Пусть новый год будет щедрым на счастье, весёлые встречи и исполнение желаний!</p>
+  <p class="final-sign">С теплом и любовью,<br>Серёжа и Анастасия ♥</p>
+  <div class="final-buttons"><button class="cta" id="saluteAgain" type="button">Зажечь салют!</button><button class="replay" type="button" data-next="entry">Сказка сначала</button></div>
+ </div>
+</section>
+</main>
+<script>
+'use strict';
+const shell=document.querySelector('.shell'),scenes=[...document.querySelectorAll('.scene')];
+const giftButtons=[...document.querySelectorAll('[data-gift]')],giftWish=document.getElementById('giftWish'),giftProgress=document.getElementById('giftProgress'),toLetter=document.getElementById('toLetter');
+let current='entry',opened=new Set(),soundChoice=false;
+const wishes=[
+ ['Подарок для кошелька','Пусть деньги прибывают быстрее, чем исчезают мандарины с новогоднего стола!'],
+ ['Подарок для всей семьи','Пусть дома всегда будет тепло, а пароль от Wi-Fi останется единственной семейной тайной!'],
+ ['Подарок для хорошего настроения','Пусть здоровье будет богатырским, отдых — царским, а дела решаются с лёгкостью!']
+];
+function resetGifts(){opened=new Set();giftButtons.forEach(b=>{b.classList.remove('done');b.setAttribute('aria-pressed','false');if(b.classList.contains('pick'))b.textContent=['Красный','Зелёный','Синий'][Number(b.dataset.gift)]});giftWish.innerHTML='<p>Откройте любой подарок. В каждом есть волшебное пожелание!</p>';giftProgress.textContent='Открыто 0 из 3 подарков';toLetter.hidden=true}
+function show(id){if(!scenes.some(s=>s.id===id)||current===id)return;scenes.forEach(s=>{let on=s.id===id;s.hidden=!on;s.classList.toggle('active',on)});current=id;window.scrollTo({top:0,behavior:'instant'});if(id==='entry')resetGifts();if(id==='finale'){launchSalute()}else stopSalute();let heading=document.getElementById(id).querySelector('h1,h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(current==='entry'&&!soundChoice)startMusic();show(b.dataset.next)}));
+giftButtons.forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.gift);opened.add(i);giftButtons.filter(x=>Number(x.dataset.gift)===i).forEach(x=>{x.classList.add('done');x.setAttribute('aria-pressed','true');if(x.classList.contains('pick'))x.textContent=['Красный','Зелёный','Синий'][i]+' ✓'});const strong=document.createElement('strong');strong.textContent=wishes[i][0];const p=document.createElement('p');p.textContent=wishes[i][1];const wrapper=document.createElement('div');wrapper.appendChild(strong);wrapper.appendChild(p);giftWish.replaceChildren(wrapper);giftProgress.textContent='Открыто '+opened.size+' из 3 подарков';toLetter.hidden=opened.size!==3;firework(document.getElementById('giftSparkles'),.2+i*.3,.72,['#ff667b','#7ee7ae','#91c9ff'][i],24);giftWish.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}));
+const snow=document.getElementById('snow');
+for(let i=0;i<36;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%6===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(4+Math.random()*10)+'px');f.style.setProperty('--dur',(6+Math.random()*11)+'s');f.style.setProperty('--delay',(-Math.random()*15)+'s');f.style.setProperty('--drift',(-65+Math.random()*130)+'px');snow.appendChild(f)}
+let saluteTimers=[];const finalLayer=document.getElementById('finalFireworks');
+function stopSalute(){saluteTimers.forEach(clearTimeout);saluteTimers=[];finalLayer.replaceChildren()}
+function firework(layer,x,y,color,n=32){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const flash=document.createElement('span');flash.className='light';flash.style.setProperty('--x',x*100+'%');flash.style.setProperty('--y',y*100+'%');flash.style.setProperty('--c',color);layer.appendChild(flash);setTimeout(()=>flash.remove(),1500);const radius=Math.min(layer.clientWidth*.29,126);for(let i=0;i<n;i++){const ray=document.createElement('span');ray.className='ray';ray.style.setProperty('--x',x*100+'%');ray.style.setProperty('--y',y*100+'%');ray.style.setProperty('--c',color);ray.style.setProperty('--a',(i*360/n+Math.random()*5)+'deg');ray.style.setProperty('--r',(radius*(.64+Math.random()*.4))+'px');ray.style.setProperty('--tail',(16+Math.random()*19)+'px');ray.style.setProperty('--d',(Math.random()*.15)+'s');layer.appendChild(ray);setTimeout(()=>ray.remove(),1850)}}
+function launchSalute(){stopSalute();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;[[.17,.23,'#ffb84f',0],[.82,.22,'#ff65b6',260],[.51,.35,'#f8e279',600],[.15,.42,'#78efbb',1050],[.85,.44,'#88bdff',1420],[.38,.22,'#e984ff',1950],[.69,.28,'#ffda80',2400],[.19,.33,'#fa8b9b',2950],[.80,.31,'#ffcf6e',3300],[.49,.44,'#fff2a1',3800]].forEach(([x,y,c,d])=>saluteTimers.push(setTimeout(()=>{if(current==='finale')firework(finalLayer,x,y,c)},d)))}
+document.getElementById('saluteAgain').addEventListener('click',launchSalute);
+// The supplied instrumental recording starts after a visitor taps a control.
+const sound=document.getElementById('sound'),backgroundMusic=document.getElementById('backgroundMusic');
+backgroundMusic.volume=.55;
+function updateSound(){const playing=!backgroundMusic.paused;sound.textContent=playing?'♫ Звук вкл.':'♫ Музыка';sound.setAttribute('aria-pressed',String(playing));sound.setAttribute('aria-label',playing?'Выключить звуковое сопровождение':'Включить звуковое сопровождение')}
+function startMusic(){soundChoice=true;backgroundMusic.play().then(updateSound).catch(updateSound)}
+sound.addEventListener('click',()=>{soundChoice=true;if(backgroundMusic.paused)startMusic();else{backgroundMusic.pause();updateSound()}});
+backgroundMusic.addEventListener('play',updateSound);backgroundMusic.addEventListener('pause',updateSound);
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172d52">
+<title>Новогоднее дело № 2027 — Оле и Сергею</title>
+<meta name="description" content="Весёлая новогодняя сказка для Оли и Сергея от Серёжи и Анастасии">
+<style>
+:root{color-scheme:dark;--navy:#0e2442;--blue:#193a65;--ink:#172e49;--gold:#ffdf91;--cream:#fff8e4;--red:#bd213e;--green:#146a54}
+*{box-sizing:border-box}html{min-height:100%;font-size:17px}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#376b94 0%,#172f53 35%,#0d1e38 86%);font-family:Georgia,'Times New Roman',serif;color:#fff4d9;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:48px;-webkit-tap-highlight-color:transparent}button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #fff2a1;outline-offset:3px}[hidden]{display:none!important}
+.app{width:min(100%,520px);margin:0 auto;padding:10px 12px max(16px,env(safe-area-inset-bottom));position:relative;isolation:isolate}
+.soundbar{display:flex;justify-content:flex-end;margin-bottom:8px}.sound{border:1px solid #dcb771;border-radius:28px;background:#102949;color:#fff0d0;font:600 .88rem/1.2 Arial,sans-serif;padding:9px 16px}
+.panel{border:1px solid #e6bb65;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1d4167,#132d4f);box-shadow:0 12px 40px #0005,0 0 24px #d4ae4e18}
+.stage{animation:appear .38s ease both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.scene{position:relative;overflow:hidden;isolation:isolate;background:#1a3b65}.scene img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:2/3}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#071a3fa8 0%,transparent 34%,transparent 75%,#0d203977)}
+.scene::after{content:"";position:absolute;inset:7px;z-index:3;pointer-events:none;border:1px solid #ffe4a482;border-radius:15px 15px 6px 6px}
+.scene-title{position:absolute;z-index:2;inset:0 5% auto;text-align:center;padding:clamp(22px,6vw,35px) 0;color:#ffefbd;text-shadow:0 2px 6px #062247,0 0 13px #101c32}
+h1,h2,h3,p{margin:0}h1,.scene-title h2{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.07;font-weight:700;letter-spacing:-.03em}.scene-title p{font-size:clamp(1.05rem,4.4vw,1.3rem);font-weight:bold;margin-top:8px;color:#fff7e8}
+.content{padding:18px 17px 20px;display:grid;gap:12px;text-align:center}.intro-copy{font-size:1.05rem}
+.primary,.secondary{width:100%;border-radius:13px;font:700 1rem/1.3 Arial,sans-serif;padding:14px 12px}.primary{color:#fff8e5;border:1px solid #ffdc8d;background:linear-gradient(180deg,#d24744,#9e1735);box-shadow:0 5px 16px #0004, inset 0 1px 1px #ffdb9d88}.primary:active{transform:translateY(1px)}.secondary{color:#ffebbe;background:#204570;border:1px solid #d2ae6c}
+.case-head{padding:17px 12px 14px;text-align:center;background:linear-gradient(145deg,#185183,#163155);border-bottom:1px solid #d4b16a4d}.case-head h2{font-size:1.65rem;line-height:1.2;letter-spacing:-.035em;color:#ffedc5}.progress{display:flex;justify-content:center;gap:7px;margin:12px 0 0}.progress span{width:43px;height:7px;border-radius:10px;background:#7991af75}.progress span.current{background:#ffdf91;box-shadow:0 0 9px #ffe29499}.progress span.done{background:#79daa9}
+.sport-photo{position:relative;aspect-ratio:1.85;background-image:url('sports.webp');background-size:100% auto;background-position:center top;background-repeat:no-repeat;overflow:hidden;border-bottom:1px solid #efcc84aa;display:flex;align-items:flex-end;justify-content:flex-end;transition:background-position .45s}
+.sport-photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 5px #ffd78b55}
+.stamp{position:absolute;z-index:2;bottom:15px;right:13px;color:#fffdf0;background:#13694fed;border:3px double #ffebba;border-radius:9px;padding:8px 13px;font:bold .94rem/1.1 Arial,sans-serif;text-transform:uppercase;transform:rotate(-7deg);box-shadow:0 4px 12px #0007;animation:stamp .32s ease both}
+@keyframes stamp{from{opacity:0;transform:scale(1.7) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(-7deg)}}
+.case-paper{color:#20394f;background:linear-gradient(135deg,#fff9e8,#f4e3bb);border:1px solid #ffebbd;border-radius:14px;padding:16px;text-align:left;box-shadow:0 4px 12px #0003}.case-paper h3{font-size:1.32rem;line-height:1.2;color:#8f2337;margin-bottom:9px}.case-paper p{font-size:1.04rem;line-height:1.5}.case-paper p+p{margin-top:9px}
+.joke{padding:12px 15px;border:1px solid #d6bd82;border-radius:12px;background:#fdf0cdd9;color:#53382c;text-align:center;font-weight:700;animation:appear .3s ease both}
+.verdict{padding:18px 15px 20px;display:grid;gap:12px}.verdict .case-paper{padding:19px 16px}.verdict h2{font-size:1.7rem;text-align:center;color:#8a1b36;margin:0 0 12px;border-bottom:1px solid #c8a05b;padding-bottom:12px;line-height:1.15}.verdict ul{margin:12px 0;padding-left:23px}.verdict li+li{margin-top:8px}.seal{width:110px;height:110px;border:4px double #a92c45;color:#a92c45;border-radius:50%;display:grid;place-items:center;margin:15px auto 0;font:800 .78rem/1.18 Arial,sans-serif;text-align:center;transform:rotate(-9deg);padding:10px}.signature{font-size:1.18rem;font-style:italic;color:#ffdf91;font-weight:bold}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}#confetti i{position:absolute;top:-16px;left:var(--x);width:var(--w);height:var(--w);background:var(--c);box-shadow:0 0 9px var(--c);border-radius:2px;animation:fall var(--d) var(--delay) ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(760deg);opacity:.2}}
+@media(min-width:660px){.app{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="app" aria-label="Новогоднее поздравление Оле и Сергею">
+<div class="soundbar"><button id="sound" class="sound" aria-pressed="false" type="button">♫ Включить музыку</button></div>
+<audio id="music" src="elochka.mp3" preload="auto" loop></audio>
+<div class="panel">
+<section id="entry" class="stage" aria-labelledby="entryTitle">
+ <div class="scene"><img src="intro.webp" alt="Весёлый новогодний суд в заснеженном шале, рядом лыжи, мяч и удочка"><div class="scene-title"><h1 id="entryTitle" tabindex="-1">Новогоднее<br>дело № 2027</h1><p>Оля и Сергей, вы вызваны в суд!</p></div></div>
+ <div class="content">
+  <p class="intro-copy">В канун Нового года выявлены подозрительные обстоятельства: слишком много спортивного азарта, юридического таланта и хорошего настроения.</p>
+  <p><strong>Просим явиться на праздничное заседание!</strong></p>
+  <button class="primary" id="enter">Открыть дело</button>
+ </div>
+</section>
+<section id="sportsStage" class="stage" hidden aria-labelledby="sportTitle">
+ <div class="case-head"><h2 id="sportTitle" tabindex="-1">Вещественное доказательство</h2><div class="progress" id="progress" aria-label="Ход рассмотрения дела"><span></span><span></span><span></span></div></div>
+ <div id="sportPhoto" class="sport-photo" role="img" aria-label="Сергей на горнолыжном склоне"><div class="stamp" id="stamp" hidden>Засчитано!</div></div>
+ <div class="content">
+  <div class="case-paper"><h3 id="sportName"></h3><p id="sportQuestion"></p></div>
+  <div id="joke" class="joke" aria-live="polite" hidden></div>
+  <button id="action" class="primary"></button>
+  <button id="next" class="primary" hidden></button>
+ </div>
+</section>
+<section id="olyaStage" class="stage" hidden aria-labelledby="olyaTitle">
+ <div class="case-head"><h2 id="olyaTitle" tabindex="-1">Слово предоставляется Оле!</h2></div>
+ <div class="scene"><img src="intro.webp" alt="Праздничное заседание у камина со спортивными подарками"></div>
+ <div class="content">
+ <div class="case-paper"><h3>Особое мнение суда</h3><p>Оля, как юрист и спортсменка, ты наверняка знаешь: хорошее дело требует железной выдержки, отличной формы и безупречных доказательств.</p><p>Все три доказательства приняты. Предлагаем вынести единственно возможное решение!</p></div>
+ <button class="primary" id="judge">Вынести новогодний приговор</button>
+ </div>
+</section>
+<section id="verdictStage" class="stage" hidden aria-labelledby="verdictTitle">
+ <div class="verdict">
+ <div class="case-paper">
+  <h2 id="verdictTitle" tabindex="-1">Именем Нового года<br>СУД ПОСТАНОВИЛ:</h2>
+  <p><strong>Дорогие Оля и Сергей!</strong></p>
+  <p>Признать вас виновными в систематическом нарушении правил скуки!</p>
+  <ul>
+   <li><strong>Сергею</strong> — шикарных горных спусков, улова, которому позавидуют даже самые опытные рыбаки, и победных подач!</li>
+   <li><strong>Оле</strong> — выигранных дел, спортивных достижений и выходных, свободных от слова «срочно»!</li>
+   <li><strong>Вам обоим</strong> — крепкого здоровья, любви, путешествий, душевных встреч с друзьями и невероятно счастливого года!</li>
+  </ul>
+  <p>Приговор окончательный, обжалованию не подлежит. Исполнять с 1 января 2027 года!</p>
+  <div class="seal" aria-label="Счастье утверждено">СЧАСТЬЕ<br>УТВЕРЖДЕНО<br>2027</div>
+ </div>
+ <button class="primary" id="celebrate">Отпраздновать решение суда!</button>
+ </div>
+</section>
+<section id="finalStage" class="stage" hidden aria-labelledby="finalTitle">
+ <div class="scene"><img src="final.webp" alt="Спортивные Дед Мороз и Снегурочка с лыжами у новогодней ёлки на фоне заснеженных гор и салюта"><div class="scene-title"><h2 id="finalTitle" tabindex="-1">С Новым<br>2027 годом!</h2><p>Оля и Сергей!</p></div></div>
+ <div class="content"><p>Счастливого года, новых приключений, спортивных побед и побольше поводов смеяться вместе!</p><p>Обнимаем!<br><span class="signature">Серёжа и Анастасия</span></p><button id="salute" class="primary">Запустить салют!</button><button id="restart" class="secondary">Рассмотреть дело заново</button></div>
+</section>
+</div>
+</main><div id="confetti" aria-hidden="true"></div>
+<script>
+const $=id=>document.getElementById(id);
+const sections=['entry','sportsStage','olyaStage','verdictStage','finalStage'];
+const items=[
+ {name:'Горные лыжи',question:'Сергей замечен на горном склоне. Подозревается в любви к скорости и отличным спускам. Проверим?',action:'Съехать с горы!',joke:'Спуск засчитан! В новом году — вниз только на лыжах, а во всём остальном только вверх!',pos:'center top',ratio:'2.40',alt:'Лыжник на заснеженном горном склоне'},
+ {name:'Рыбалка',question:'Обнаружена удочка. Свидетели утверждают, что размер пойманной рыбы при каждом рассказе увеличивается!',action:'Вытянуть улов!',joke:'Рыба поймана! За преувеличение её размеров суд решил не штрафовать. Рыбацкая честь неприкосновенна!',pos:'center 41%',ratio:'2.05',alt:'Зимняя рыбная ловля с шуточным большим уловом'},
+ {name:'Волейбол',question:'На площадке замечен Сергей. Мяч перелетает через сетку, соперники в замешательстве. Нужна решающая подача!',action:'Сделать победную подачу!',joke:'Очко наше! Пусть мяч летит через сетку, а все проблемы — за пределы площадки!',pos:'center bottom',ratio:'1.68',alt:'Волейболист на праздничной игровой площадке'}
+];
+let idx=0,accepted=false,timer;const music=$('music'),sound=$('sound');
+function updateSound(){const on=!music.paused;sound.textContent=on?'♫ Выключить музыку':'♫ Включить музыку';sound.setAttribute('aria-pressed',String(on))}
+function play(){music.play().then(updateSound).catch(updateSound)}
+sound.addEventListener('click',()=>{if(music.paused)play();else{music.pause();updateSound()}});music.addEventListener('play',updateSound);music.addEventListener('pause',updateSound);
+function show(id){sections.forEach(s=>$(s).hidden=s!==id);window.scrollTo({top:0,behavior:'instant'});$(id).querySelector('h1,h2')?.focus({preventScroll:true})}
+function renderSport(){accepted=false;const d=items[idx];$('sportTitle').textContent='Доказательство '+(idx+1)+' из 3';$('sportName').textContent=d.name;$('sportQuestion').textContent=d.question;$('action').textContent=d.action;$('joke').textContent='';$('joke').hidden=true;$('stamp').hidden=true;$('action').hidden=false;$('next').hidden=true;$('sportPhoto').style.backgroundPosition=d.pos;$('sportPhoto').style.aspectRatio=d.ratio;$('sportPhoto').setAttribute('aria-label',d.alt);[...$('progress').children].forEach((el,i)=>el.className=i<idx?'done':i===idx?'current':'');$('progress').setAttribute('aria-label','Доказательство '+(idx+1)+' из 3')}
+$('enter').onclick=()=>{if(music.paused)play();idx=0;renderSport();show('sportsStage')};
+$('action').onclick=()=>{if(accepted)return;accepted=true;$('joke').textContent=items[idx].joke;$('joke').hidden=false;$('stamp').hidden=false;$('action').hidden=true;$('next').textContent=idx===2?'Передать дело Оле':'Следующее доказательство';$('next').hidden=false;$('next').focus({preventScroll:true});};
+$('next').onclick=()=>{if(!accepted)return;if(idx===2){show('olyaStage');return}idx++;renderSport();show('sportsStage')};
+$('judge').onclick=()=>show('verdictStage');
+function fireworks(){clearTimeout(timer);const box=$('confetti');box.replaceChildren();let colors=['#ffc44c','#e63145','#fdf0b2','#48bdff','#51da9f','#fff'];for(let i=0;i<110;i++){let p=document.createElement('i');p.style.cssText='--x:'+Math.random()*100+'%;--w:'+(4+Math.random()*7)+'px;--c:'+colors[i%colors.length]+';--d:'+(2+Math.random()*2)+'s;--delay:'+Math.random()*.95+'s;--dx:'+(-110+Math.random()*220)+'px';box.append(p)}timer=setTimeout(()=>box.replaceChildren(),5300)}
+$('celebrate').onclick=()=>{show('finalStage');fireworks()};$('salute').onclick=fireworks;
+$('restart').onclick=()=>{idx=0;accepted=false;clearTimeout(timer);$('confetti').replaceChildren();show('entry')};
+</script>
+</body></html>
